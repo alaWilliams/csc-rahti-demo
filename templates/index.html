@@ -154,6 +154,10 @@
         <div class="header">
             <h1>🚀 CSC Rahti Demo Application</h1>
             <p>Welcome! This is a demo application for CSC's Rahti container platform.</p>
+            <div id="name-area" style="margin-top:20px;">
+                <button id="get-name-btn">Show my name</button>
+                <div id="name-result" style="margin-top:10px; font-weight:bold;"></div>
+            </div>
         </div>
         
         <div class="content">
@@ -244,6 +248,17 @@
             button.textContent = 'Fetch API Data';
             button.disabled = false;
         }
+
+        document.getElementById('get-name-btn').addEventListener('click', async () => {
+            try {
+                const res = await fetch('/api/myname');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                document.getElementById('name-result').innerText = 'Hello — ' + data.name;
+            } catch (err) {
+                document.getElementById('name-result').innerText = 'Error: ' + err.message;
+            }
+            });
         
         // Auto-refresh system info every 30 seconds
         setInterval(() => {

@@ -88,6 +88,10 @@ def api_data():
     }
     return jsonify(data)
 
+@app.route('/api/myname', methods=['GET'])
+def my_name():
+    return jsonify({"name": "Alicja"}), 200
+
 @app.errorhandler(404)
 def not_found(error):
     """404 error handler"""
